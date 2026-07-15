@@ -1,0 +1,335 @@
+/* admin_home.css - Admin Dashboard */
+:root {
+    --admin-primary: #5b7cff;
+    --admin-secondary: #d90479;
+    --admin-bg: #c6d6fc;
+    --admin-card-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    --admin-radius: 15px;
+    --admin-sidebar-width: 220px;
+    --admin-header-height: 70px;
+    --transition: all 0.3s ease;
+}
+
+/* Reset & Base */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', 'Poppins', sans-serif;
+    background: var(--admin-bg);
+    min-height: 100vh;
+}
+
+/* Admin Header */
+.admin-header {
+    background: var(--white);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: var(--admin-header-height);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 40px;
+    user-select: none;
+}
+
+/* Search Bar */
+.admin-header .search-bar {
+    flex: 1;
+    max-width: 500px;
+    margin: 0 2rem;
+    display: flex;
+}
+
+.admin-header .search-bar input {
+    width: 100%;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.95rem;
+    border: 2px solid #e8eeff;
+    border-radius: 25px 0 0 25px;
+    outline: none;
+    transition: var(--transition);
+    background: var(--white);
+}
+
+.admin-header .search-bar input:focus {
+    border-color: var(--admin-primary);
+    box-shadow: 0 0 0 3px rgba(91, 124, 255, 0.15);
+}
+
+.admin-header .search-bar button {
+    background: var(--admin-secondary);
+    color: var(--white);
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 0 25px 25px 0;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-header .search-bar button:hover {
+    background: #b80364;
+}
+
+/* Header Icons */
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-icons .btn {
+    background: var(--admin-secondary);
+    color: var(--white);
+    border: none;
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.header-icons .btn:hover {
+    background: #b80364;
+    transform: translateY(-2px);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 500;
+}
+
+.user-icon {
+    width: 38px;
+    height: 38px;
+    background: #e8eeff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--admin-primary);
+}
+
+/* Sidebar */
+.admin-sidebar {
+    position: fixed;
+    top: var(--admin-header-height);
+    left: 0;
+    width: var(--admin-sidebar-width);
+    height: calc(100vh - var(--admin-header-height));
+    background: var(--white);
+    padding: 1.5rem 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+}
+
+.admin-sidebar .logo-text {
+    padding: 0 1.5rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--admin-primary);
+    margin-bottom: 1.5rem;
+}
+
+.admin-sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    color: #4a5568;
+    text-decoration: none;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+}
+
+.admin-sidebar a:hover {
+    background: #f0f4ff;
+    color: var(--admin-primary);
+}
+
+.admin-sidebar a.active {
+    background: #f0f4ff;
+    color: var(--admin-primary);
+    border-left-color: var(--admin-primary);
+}
+
+.admin-sidebar a i {
+    font-size: 1.2rem;
+    width: 24px;
+    text-align: center;
+}
+
+.admin-sidebar a.logout-link {
+    margin-top: 2rem;
+    color: #e53e3e;
+}
+
+.admin-sidebar a.logout-link:hover {
+    background: #fff5f5;
+}
+
+/* Main Content */
+.admin-main {
+    margin-left: var(--admin-sidebar-width);
+    margin-top: var(--admin-header-height);
+    padding: 2rem;
+    min-height: calc(100vh - var(--admin-header-height));
+}
+
+.admin-main h3 {
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+}
+
+/* Stat Cards */
+.stat-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: var(--admin-radius);
+    box-shadow: var(--admin-card-shadow);
+    transition: var(--transition);
+    text-align: center;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h6 {
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 0.5rem 0;
+}
+
+.stat-card h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Charts */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.chart-box {
+    background: var(--white);
+    border-radius: var(--admin-radius);
+    padding: 1.5rem;
+    box-shadow: var(--admin-card-shadow);
+}
+
+.chart-box h5 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.chart-box canvas {
+    max-height: 280px;
+    max-width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    :root {
+        --admin-sidebar-width: 60px;
+    }
+    
+    .admin-sidebar .logo-text,
+    .admin-sidebar a span {
+        display: none;
+    }
+    
+    .admin-sidebar a {
+        padding: 0.75rem;
+        justify-content: center;
+    }
+    
+    .admin-sidebar a i {
+        font-size: 1.3rem;
+    }
+    
+    .admin-main {
+        margin-left: 60px;
+        padding: 1.5rem;
+    }
+    
+    .admin-header .search-bar {
+        max-width: 300px;
+        margin: 0 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .stat-card h3 {
+        font-size: 1.5rem;
+    }
+    
+    .admin-header .search-bar {
+        display: none;
+    }
+    
+    .admin-header {
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .stat-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-main {
+        padding: 1rem;
+    }
+}

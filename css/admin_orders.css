@@ -1,0 +1,343 @@
+/* admin_orders.css - Admin Orders Management */
+:root {
+    --admin-primary: #5b7cff;
+    --admin-secondary: #d90479;
+    --admin-bg: #c6d6fc;
+    --admin-card-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    --admin-radius: 15px;
+    --admin-sidebar-width: 220px;
+    --admin-header-height: 70px;
+    --transition: all 0.3s ease;
+}
+
+/* Base - Shared with admin_home */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', 'Poppins', sans-serif;
+    background: var(--admin-bg);
+}
+
+/* Header - Same as admin_home */
+.admin-header {
+    background: var(--white);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: var(--admin-header-height);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 40px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.user-icon {
+    width: 38px;
+    height: 38px;
+    background: #e8eeff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--admin-primary);
+}
+
+/* Sidebar - Same as admin_home */
+.admin-sidebar {
+    position: fixed;
+    top: var(--admin-header-height);
+    left: 0;
+    width: var(--admin-sidebar-width);
+    height: calc(100vh - var(--admin-header-height));
+    background: var(--white);
+    padding: 1.5rem 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+}
+
+.admin-sidebar .logo-text {
+    padding: 0 1.5rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--admin-primary);
+    margin-bottom: 1.5rem;
+}
+
+.admin-sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    color: #4a5568;
+    text-decoration: none;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+}
+
+.admin-sidebar a:hover,
+.admin-sidebar a.active {
+    background: #f0f4ff;
+    color: var(--admin-primary);
+    border-left-color: var(--admin-primary);
+}
+
+.admin-sidebar a i {
+    font-size: 1.2rem;
+    width: 24px;
+    text-align: center;
+}
+
+.admin-sidebar a.logout-link {
+    margin-top: 2rem;
+    color: #e53e3e;
+}
+
+/* Main Content */
+.admin-main {
+    margin-left: var(--admin-sidebar-width);
+    margin-top: var(--admin-header-height);
+    padding: 2rem;
+    min-height: calc(100vh - var(--admin-header-height));
+}
+
+.admin-main h3 {
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+}
+
+/* Orders List */
+.orders-list .card {
+    border: 2px solid var(--admin-secondary);
+    border-radius: var(--admin-radius);
+    box-shadow: var(--admin-card-shadow);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.orders-list .card-header {
+    background: var(--admin-secondary);
+    color: var(--white);
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.orders-list .card-header strong {
+    color: var(--white);
+}
+
+.orders-list .card-body {
+    padding: 1.25rem;
+    background: var(--white);
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-Pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-Processing {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-Shipping {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.status-Completed {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-Cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Tables in Orders */
+.orders-list .table {
+    margin-bottom: 0;
+}
+
+.orders-list .table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #4a5568;
+    text-align: center;
+    padding: 0.5rem;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.orders-list .table td {
+    text-align: center;
+    padding: 0.5rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #f8f0f5;
+}
+
+.orders-list .table tbody tr:hover {
+    background: #faf5f8;
+}
+
+.orders-list .table img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+
+.orders-list .table tfoot td {
+    font-weight: 700;
+    font-size: 1.05rem;
+    border-top: 2px solid var(--admin-secondary);
+    padding: 0.75rem;
+}
+
+/* Status Form */
+.status-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-form select {
+    border-radius: 20px;
+    padding: 0.3rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--white);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.status-form select option {
+    color: var(--text-dark);
+    background: var(--white);
+}
+
+.status-form .btn-light {
+    border-radius: 20px;
+    padding: 0.3rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    :root {
+        --admin-sidebar-width: 60px;
+    }
+    
+    .admin-sidebar .logo-text,
+    .admin-sidebar a span {
+        display: none;
+    }
+    
+    .admin-sidebar a {
+        padding: 0.75rem;
+        justify-content: center;
+    }
+    
+    .admin-sidebar a i {
+        font-size: 1.3rem;
+    }
+    
+    .admin-main {
+        margin-left: 60px;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-main {
+        padding: 1rem;
+        margin-left: 60px;
+    }
+    
+    .orders-list .card-header {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    
+    .status-form {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .orders-list .table {
+        font-size: 0.85rem;
+    }
+    
+    .orders-list .table img {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .orders-list .table td,
+    .orders-list .table th {
+        padding: 0.35rem;
+    }
+    
+    .admin-header {
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-main {
+        padding: 0.75rem;
+    }
+    
+    .orders-list .card-body {
+        padding: 0.75rem;
+    }
+    
+    .orders-list .table {
+        font-size: 0.75rem;
+    }
+    
+    .orders-list .table img {
+        width: 30px;
+        height: 30px;
+    }
+}
